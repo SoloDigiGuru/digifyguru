@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digify Guru - Full Stack Developer & 3D Web Specialist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="images/LOGO2.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --electric-cyan: #06d6a0;
+            --deep-navy: #0f172a;
+            --glass-white: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--deep-navy) 0%, #1e3a8a 50%, var(--primary-blue) 100%);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Glass Morphism Effects */
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-strong {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .liquid-glass {
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.15) 0%,
+                rgba(255, 255, 255, 0.08) 50%,
+                rgba(255, 255, 255, 0.15) 100%);
+            backdrop-filter: blur(30px);
+            border: 1px solid;
+            border-image: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.4) 0%,
+                rgba(6, 214, 160, 0.3) 50%,
+                rgba(255, 255, 255, 0.4) 100%) 1;
+            border-radius: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .liquid-glass::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, 
+                var(--electric-cyan), 
+                var(--primary-blue), 
+                var(--electric-cyan));
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0.3;
+            animation: liquidFlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes liquidFlow {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(5deg) scale(1.02); }
+        }
+
+        /* Navigation */
+        /* Navbar Base (Frosty Glass at Top) */
+        /* Navbar - Always Frosty Glass */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            background: rgba(255, 255, 255, 0.08); /* frosty glass look */
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* soft shadow */
+            transition: all 0.3s ease;
+        }
+
+
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(6, 214, 160, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            background: rgba(6, 214, 160, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Marquee Animations */
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            white-space: nowrap;         /* prevents wrapping */
+            animation: marquee 35s linear infinite;
+        }
+
+        .marquee-reverse .marquee-content {
+            animation: marquee-reverse 35s linear infinite;
+        }
+
+        .marquee-content span {
+            display: inline-flex;        /* keeps logo + text aligned */
+            align-items: center;
+            margin-right: 2rem;          /* spacing between items */
+            }
+
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        @keyframes marquee-reverse {
+            0% { transform: translate3d(-100%, 0, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+
+        /* Hero Section */
+        .hero-gradient {
+            background: linear-gradient(135deg, 
+                rgba(30, 64, 175, 0.8) 0%,
+                rgba(6, 214, 160, 0.6) 50%,
+                rgba(30, 64, 175, 0.8) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-text {
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, var(--electric-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--electric-cyan), var(--primary-blue));
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(6, 214, 160, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.9rem 2.3rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Project Cards */
+        .project-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(6, 214, 160, 0.1) 0%,
+                transparent 50%,
+                rgba(30, 64, 175, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover::before {
+            opacity: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(6, 214, 160, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Skills Section */
+        .skill-item {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .skill-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Floating Elements */
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        .floating:nth-child(2n) {
+            animation-delay: -2s;
+        }
+
+        .floating:nth-child(3n) {
+            animation-delay: -4s;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #ffffff 0%, var(--electric-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Contact Form */
+        .form-input {
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 1rem 1.5rem;
+            color: white;
+            width: 100%;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--electric-cyan);
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 25px rgba(6, 214, 160, 0.2);
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 300px;
+            height: 100vh;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 9999;
+            transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.open {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mobile-nav-link::before {
+            content: '';
+            position: absolute;
+            left: -100%;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(6, 214, 160, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .mobile-nav-link:hover::before {
+            left: 100%;
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--electric-cyan);
+            padding-left: 1rem;
+        }
+
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(6, 214, 160, 0.3);
+        }
+
+        .mobile-menu-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            background: rgba(6, 214, 160, 0.2);
+            transform: rotate(90deg);
+        }
+
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            width: 24px;
+            height: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background: white;
+            margin-bottom: 4px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: center;
+        }
+
+        .hamburger span:last-child {
+            margin-bottom: 0;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        .mobile-menu-social {
+            margin-top: auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .mobile-social-links {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1rem;
+        }
+
+        .mobile-social-link {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--electric-cyan);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-social-link:hover {
+            background: rgba(6, 214, 160, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .marquee-content {
+                font-size: 0.9rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+            
+            .project-card {
+                padding: 1.5rem;
+            }
+
+            .hero-text {
+                font-size: clamp(1.8rem, 6vw, 3rem);
+            }
+
+            .hero-subtitle {
+                font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            }
+
+            .glass-strong {
+                padding: 1.5rem;
+            }
+
+            .btn-primary, .btn-secondary {
+                padding: 0.8rem 1.8rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .mobile-menu {
+                width: 90%;
+            }
+
+            .marquee-content {
+                font-size: 0.8rem;
+            }
+
+            .section-title {
+                font-size: clamp(1.5rem, 4vw, 2.5rem);
+            }
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--deep-navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(6, 214, 160, 0.3);
+            border-top: 3px solid var(--electric-cyan);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+                /* Add at the end of your <style> block */
+        #loadingBar {
+            transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+        }
+
+                .logo-main {
+            height: 64px;
+            max-width: 180px;
+            transition: height 0.3s;
+        }
+        @media (min-width: 640px) {
+            .logo-main { height: 80px; }
+        }
+        @media (min-width: 768px) {
+            .logo-main { height: 96px; }
+        }
+        .logo-loading {
+            width: 128px;
+            height: 128px;
+            max-width: 100%;
+            transition: width 0.3s, height 0.3s;
+        }
+        @media (min-width: 640px) {
+            .logo-loading { width: 160px; height: 160px; }
+        }
+        @media (min-width: 768px) {
+            .logo-loading { width: 192px; height: 192px; }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+   <!-- Loading Screen -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="flex flex-col items-center">
+            <img src="images/LOGO2.png" alt="Loading Logo" 
+              class="logo-loading mb-6 animate-pulse" />
+            <div class="w-56 h-3 rounded-full bg-white/10 border border-cyan-400/30 overflow-hidden mb-2">
+                <div id="loadingBar" class="h-full bg-gradient-to-r from-cyan-400 via-blue-600 to-cyan-300 rounded-full transition-all duration-300" style="width:0%"></div>
+            </div>
+            <span class="text-cyan-300 text-sm font-semibold tracking-wide">Loading...</span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center justify-between">
+                <div class="glass px-4 py-2 flex items-center">
+                    <img src="images/LOGO1.png" alt="Logo" class="logo-main" /> 
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-1">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#services" class="nav-link">Services</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden glass p-3 rounded-xl" id="mobileMenuBtn">
+                    <div class="hamburger" id="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay"></div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <h2 class="text-xl font-bold text-white">Menu</h2>
+            <button class="mobile-menu-close" id="mobileMenuClose">×</button>
+        </div>
+        
+        <nav class="flex flex-col">
+            <a href="#home" class="mobile-nav-link">Home</a>
+            <a href="#about" class="mobile-nav-link">About</a>
+            <a href="#services" class="mobile-nav-link">Services</a>
+            <a href="#projects" class="mobile-nav-link">Projects</a>
+            <a href="#contact" class="mobile-nav-link">Contact</a>
+        </nav>
+        
+        <div class="mobile-menu-social">
+    <div class="mobile-social-links">
+        <a href="https://x.com/solodigifyguru?t=Y7QpA79g6Kl733GIrEoCKg&s=09" target="_blank" rel="noopener" class="mobile-social-link" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://www.facebook.com/share/1B87jTUJ6H/" target="_blank" rel="noopener" class="mobile-social-link" aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://www.instagram.com/solomondigifyguru?igsh=MWRyMW03dGVmNHp4bA==" target="_blank" rel="noopener" class="mobile-social-link" aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/+2349022380708" target="_blank" rel="noopener" class="mobile-social-link" aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="mailto:solomondigifyguru@gmail.com" class="mobile-social-link" aria-label="Gmail">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+    <p class="text-center text-white/60 text-sm">Let's create something amazing!</p>
+</div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-left mt-28">
+    <div class="glass-strong p-8 mb-8 floating">
+        <h1 class="hero-text mb-4">Frontend Developer & 3D Web Specialist</h1>
+        <p class="hero-subtitle">
+            Creating revolutionary web experiences that bridge the gap between 
+            imagination and reality. Specializing in cutting-edge 3D interfaces, 
+            modern 2D designs, and breakthrough digital solutions.
+        </p>
+        
+        <div class="flex flex-wrap gap-4">
+            <a href="#projects" class="btn-primary">View My Work</a>
+            <a href="#contact" class="btn-secondary">Get In Touch</a>
+        </div>
+    </div>
+</div>
+                
+                <div class="relative">
+                    <div class="liquid-glass p-8 text-center">
+                        <img src="images/PROFPIC.jpg" alt="Profile Picture" class="w-48 h-48 mx-auto rounded-full object-cover mb-6 border-4 border-cyan-400 shadow-lg" />
+                        <h2 class="text-2xl font-bold text-white mb-2">Digify Guru</h2>
+                        <p class="text-cyan-300 mb-4">Digital Innovation Specialist</p>
+                        <div class="flex justify-center space-x-4">
+                            <span class="glass px-3 py-1 text-sm text-white">Available for Projects</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+                <!-- Technologies Marquee -->
+                <div class="glass py-4 mx-6 rounded-3xl mb-8">
+            <div class="marquee">
+                <div class="marquee-content">
+                <span class="text-white font-semibold">
+                    <i class="fab fa-react text-cyan-300 mr-2"></i> React.js
+                </span>
+                <span class="text-cyan-300 font-semibold">
+                    <img src="images/threejs-logo.svg" alt="Three.js" class="w-5 h-5 mr-2"> Three.js
+                </span>
+                <span class="text-white font-semibold">
+                    <i class="fab fa-css3-alt text-sky-400 mr-2"></i> Tailwind CSS
+                </span>
+                <span class="text-cyan-300 font-semibold">
+                    <i class="fab fa-css3 text-blue-500 mr-2"></i> CSS3
+                </span>
+                <span class="text-white font-semibold">
+                    <i class="fab fa-react text-cyan-300 mr-2"></i> React Three Fiber [R3F]
+                </span>
+                <span class="text-cyan-300 font-semibold">
+                    <i class="fab fa-figma text-pink-500 mr-2"></i> UI/UX Prototyping & Wireframing with Figma
+                </span>
+                <span class="text-white font-semibold">
+                    <i class="fab fa-html5 text-orange-500 mr-2"></i> HTML5
+                </span>
+                <span class="text-cyan-300 font-semibold">
+                    <i class="fab fa-js-square text-yellow-400 mr-2"></i> JavaScript ES6+
+                </span>
+                <span class="text-white font-semibold">
+                    <img src="images/gsap-greensock.svg" alt="GSAP" class="w-5 h-5 mr-2"> GSAP
+                </span>
+                <span class="text-cyan-300 font-semibold">
+                    <img src="images/framer-motion.svg" alt="Framer Motion" class="w-5 h-5 mr-2"> Framer Motion
+                </span>
+                </div>
+            </div>
+            </div>
+
+
+
+    <!-- About Section -->
+    <section id="about" class="relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-title">About Me</h2>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="glass-strong p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6">Who I Am</h3>
+                    <p class="text-white/80 text-lg leading-relaxed mb-6">
+                        I'm a passionate full-stack developer with a unique specialization in creating 
+                        immersive 3D web experiences. My journey combines traditional web development 
+                        expertise with cutting-edge technologies to deliver solutions that don't just 
+                        meet expectations—they redefine them.
+                    </p>
+                    
+                    <p class="text-white/80 text-lg leading-relaxed mb-6">
+                        With a deep understanding of both 2D and 3D web technologies, I help businesses 
+                        stand out in crowded markets by creating digital experiences that users remember 
+                        long after they leave your site.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div class="glass p-4 rounded-xl">
+                            <div class="text-2xl font-bold text-cyan-300">50+</div>
+                            <div class="text-white/80">Projects Completed</div>
+                        </div>
+                        <div class="glass p-4 rounded-xl">
+                            <div class="text-2xl font-bold text-cyan-300">100%</div>
+                            <div class="text-white/80">Client Satisfaction</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="skill-item floating">
+                        <span class="skill-icon">🎨</span>
+                        <h4 class="font-semibold text-white mb-2">UI/UX Design</h4>
+                        <p class="text-white/70 text-sm">Creating intuitive and beautiful user experiences</p>
+                    </div>
+                    
+                    <div class="skill-item floating">
+                        <span class="skill-icon">🌐</span>
+                        <h4 class="font-semibold text-white mb-2">3D Web Development</h4>
+                        <p class="text-white/70 text-sm">Immersive experiences with Three.js and WebGL</p>
+                    </div>
+                    
+                    <div class="skill-item floating">
+                        <span class="skill-icon">⚡</span>
+                        <h4 class="font-semibold text-white mb-2">Performance Optimization</h4>
+                        <p class="text-white/70 text-sm">Lightning-fast load times and smooth interactions</p>
+                    </div>
+                    
+                    <div class="skill-item floating">
+                        <span class="skill-icon">📱</span>
+                        <h4 class="font-semibold text-white mb-2">Responsive Design</h4>
+                        <p class="text-white/70 text-sm">Perfect experiences across all devices</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Marquee -->
+    <div class="glass py-4 mx-6 rounded-3xl my-12 marquee-reverse">
+        <div class="marquee">
+            <div class="marquee-content">
+                <span class="mx-8 text-white font-semibold">💼 E-Commerce Solutions</span>
+                <span class="mx-8 text-cyan-300 font-semibold">🏠 Real Estate Platforms</span>
+                <span class="mx-8 text-white font-semibold">🎮 Interactive 3D Experiences</span>
+                <span class="mx-8 text-cyan-300 font-semibold">📊 Data Visualization</span>
+                <span class="mx-8 text-white font-semibold">🎨 Custom Web Applications</span>
+                <span class="mx-8 text-cyan-300 font-semibold">📱 Mobile-First Design</span>
+                <span class="mx-8 text-white font-semibold">⚡ Performance Optimization</span>
+                <span class="mx-8 text-cyan-300 font-semibold">🔧 API Integration</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section id="services" class="relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-title">Services I Offer</h2>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass-strong p-6 text-center">
+                    <div class="text-4xl mb-4">🌐</div>
+                    <h3 class="text-xl font-bold text-white mb-4">3D Web Development</h3>
+                    <p class="text-white/80 mb-4">Immersive 3D websites using Three.js, WebGL, and advanced rendering techniques</p>
+                    <ul class="text-white/70 text-sm space-y-1">
+                        <li>• Virtual showrooms</li>
+                        <li>• Product configurators</li>
+                        <li>• Interactive environments</li>
+                        <li>• WebXR experiences</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-strong p-6 text-center">
+                    <div class="text-4xl mb-4">💻</div>
+                    <h3 class="text-xl font-bold text-white mb-4">Modern Web Applications</h3>
+                    <p class="text-white/80 mb-4">Cutting-edge 2D websites with stunning animations and interactions</p>
+                    <ul class="text-white/70 text-sm space-y-1">
+                        <li>• React/Next.js applications</li>
+                        <li>• Progressive Web Apps</li>
+                        <li>• Custom animations</li>
+                        <li>• Performance optimization</li>
+                    </ul>
+                </div>
+                
+                <div class="glass-strong p-6 text-center">
+                    <div class="text-4xl mb-4">🛍️</div>
+                    <h3 class="text-xl font-bold text-white mb-4">E-Commerce Solutions</h3>
+                    <p class="text-white/80 mb-4">Revolutionary online stores that convert visitors into customers</p>
+                    <ul class="text-white/70 text-sm space-y-1">
+                        <li>• 3D product visualization</li>
+                        <li>• Custom checkout flows</li>
+                        <li>• Inventory management</li>
+                        <li>• Payment integration</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="section-title">Featured Projects</h2>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <div class="project-card p-6 bg-[#071224] rounded-2xl shadow-lg" role="article" aria-labelledby="quickbite-title">
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4" aria-hidden="true">🍽️</div>
+
+                        <div class="flex-1">
+                        <h3 id="quickbite-title" class="text-xl font-bold text-white mb-1">
+                            QuickBite: PWA Meal Planner & Recipe App
+                        </h3>
+
+                        <p class="text-white/80 mb-4">
+                            A Progressive Web App that combines food recipes and meal planning with a built-in shopping list and hundreds of recipes from around the world.
+                        </p>
+
+                        <!-- Technologies -->
+                        <div class="flex flex-wrap gap-2 mb-4" aria-label="Technologies used">
+                            <!-- React -->
+                            <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <ellipse cx="12" cy="12" rx="7" ry="3" />
+                                <ellipse cx="12" cy="12" rx="7" ry="3" transform="rotate(60 12 12)" />
+                                <ellipse cx="12" cy="12" rx="7" ry="3" transform="rotate(120 12 12)" />
+                                <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+                            </svg>
+                            <span>React</span>
+                            </span>
+
+                            <!-- JavaScript -->
+                            <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="2" y="3" width="20" height="18" rx="2" />
+                                <text x="12" y="16" text-anchor="middle" font-size="9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto" fill="currentColor">JS</text>
+                            </svg>
+                            <span>JavaScript</span>
+                            </span>
+
+                            <!-- HTML5 -->
+                            <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                <path d="M8.5 8h7l-.6 6L12 16l-3.9-2" />
+                            </svg>
+                            <span>HTML5</span>
+                            </span>
+
+                            <!-- CSS3 -->
+                            <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                <path d="M8 8h8l-.6 6L12 15l-2.8-1" />
+                            </svg>
+                            <span>CSS3</span>
+                            </span>
+
+                            <!-- JSON -->
+                            <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <text x="12" y="16" text-anchor="middle" font-size="9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto" fill="currentColor">{ }</text>
+                            </svg>
+                            <span>JSON</span>
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <a href="https://quickbite.surge.sh/" class="btn-primary text-sm">View Project</a>
+                            <span class="glass px-2 py-1 text-xs text-cyan-300">PWA</span>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+
+                
+                   <div class="project-card p-6 bg-[#071224] rounded-2xl shadow-lg" role="article" aria-labelledby="audiofy-title">
+                    <div class="flex items-start">
+                        <div class="text-3xl mr-4" aria-hidden="true">🎧</div>
+
+                        <div class="flex-1">
+                        <h3 id="audiofy-title" class="text-xl font-bold text-white mb-1">
+                            Audiofy: 3D Headphone E-Commerce
+                        </h3>
+
+                        <p class="text-white/80 mb-4">
+                            An ecommerce platform with cart & checkout features, enhanced by an interactive 3D model of headphones that allows customers to explore and customize colors in real time.
+                        </p>
+
+                        <!-- Technologies -->
+                        <div class="flex flex-wrap gap-2 mb-4" aria-label="Technologies used">
+                            <!-- Three.js -->
+                            <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="9" />
+                                <path d="M9 9h6v6H9z" />
+                            </svg>
+                            <span>Three.js</span>
+                            </span>
+
+                            <!-- Tailwind CSS -->
+                            <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 12c2-6 16-6 18 0-2 6-16 6-18 0z" />
+                            </svg>
+                            <span>Tailwind CSS</span>
+                            </span>
+
+                            <!-- JavaScript -->
+                            <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                <rect x="2" y="3" width="20" height="18" rx="2" />
+                                <text x="12" y="16" text-anchor="middle" font-size="9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto" fill="currentColor">JS</text>
+                            </svg>
+                            <span>JavaScript</span>
+                            </span>
+
+                            <!-- CSS3 -->
+                            <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                <path d="M8 8h8l-.6 6L12 15l-2.8-1" />
+                            </svg>
+                            <span>CSS3</span>
+                            </span>
+
+                            <!-- HTML5 -->
+                            <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                            <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                <path d="M8.5 8h7l-.6 6L12 16l-3.9-2" />
+                            </svg>
+                            <span>HTML5</span>
+                            </span>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <a href="https://myaudiofy.surge.sh/" class="btn-primary text-sm">View Project</a>
+                            <span class="glass px-2 py-1 text-xs text-cyan-300">3D Experience</span>
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+
+                
+                    <div class="project-card p-6 bg-[#071224] rounded-2xl shadow-lg" role="article" aria-labelledby="storm-title">
+                        <div class="flex items-start">
+                            <div class="text-3xl mr-4" aria-hidden="true">👟</div>
+
+                            <div class="flex-1">
+                            <h3 id="storm-title" class="text-xl font-bold text-white mb-1">
+                                Storm Collections: Crocs 2D/3D E-Commerce
+                            </h3>
+
+                            <p class="text-white/80 mb-4">
+                                A Crocs collection website that blends 2D visuals with 3D interactivity, view each shoe in 3D, switch perspectives, and enjoy stunning visuals with exciting UI elements.
+                            </p>
+
+                            <!-- Technologies -->
+                            <div class="flex flex-wrap gap-2 mb-4" aria-label="Technologies used">
+                                <!-- Three.js -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M9 9h6v6H9z" />
+                                </svg>
+                                <span>Three.js</span>
+                                </span>
+
+                                <!-- Tailwind CSS -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 12c2-6 16-6 18 0-2 6-16 6-18 0z" />
+                                </svg>
+                                <span>Tailwind CSS</span>
+                                </span>
+
+                                <!-- JavaScript -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                    <rect x="2" y="3" width="20" height="18" rx="2" />
+                                    <text x="12" y="16" text-anchor="middle" font-size="9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto" fill="currentColor">JS</text>
+                                </svg>
+                                <span>JavaScript</span>
+                                </span>
+
+                                <!-- CSS3 -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                    <path d="M8 8h8l-.6 6L12 15l-2.8-1" />
+                                </svg>
+                                <span>CSS3</span>
+                                </span>
+
+                                <!-- HTML5 -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                    <path d="M8.5 8h7l-.6 6L12 16l-3.9-2" />
+                                </svg>
+                                <span>HTML5</span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <a href="https://stormcollections.surge.sh/" class="btn-primary text-sm">View Project</a>
+                                <span class="glass px-2 py-1 text-xs text-cyan-300">2D + 3D Experience</span>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+
+                        <div class="project-card p-6 bg-[#071224] rounded-2xl shadow-lg" role="article" aria-labelledby="crestview-title">
+                        <div class="flex items-start">
+                            <div class="text-3xl mr-4" aria-hidden="true">🏡</div>
+
+                            <div class="flex-1">
+                            <h3 id="crestview-title" class="text-xl font-bold text-white mb-1">
+                                Crestview Evergreen Homes: Real Estate Platform
+                            </h3>
+
+                            <p class="text-white/80 mb-4">
+                                A professional real estate website with a clean, modern design, featuring an integrated AI chatbot that provides real-time answers to user queries for an enhanced property browsing experience.
+                            </p>
+
+                            <!-- Technologies -->
+                            <div class="flex flex-wrap gap-2 mb-4" aria-label="Technologies used">
+                                <!-- JavaScript -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                    <rect x="2" y="3" width="20" height="18" rx="2" />
+                                    <text x="12" y="16" text-anchor="middle" font-size="9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto" fill="currentColor">JS</text>
+                                </svg>
+                                <span>JavaScript</span>
+                                </span>
+
+                                <!-- HTML5 -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                    <path d="M8.5 8h7l-.6 6L12 16l-3.9-2" />
+                                </svg>
+                                <span>HTML5</span>
+                                </span>
+
+                                <!-- CSS3 -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                    <path d="M8 8h8l-.6 6L12 15l-2.8-1" />
+                                </svg>
+                                <span>CSS3</span>
+                                </span>
+
+                                <!-- Tailwind CSS -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 12c2-6 16-6 18 0-2 6-16 6-18 0z" />
+                                </svg>
+                                <span>Tailwind CSS</span>
+                                </span>
+
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M4 12h16M12 4v16" />
+                                </svg>
+                                <span>Framer Motion</span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <a href="https://crestviewhomes.surge.sh" class="btn-primary text-sm">View Project</a>
+                                <span class="glass px-2 py-1 text-xs text-cyan-300">AI Chatbot</span>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+
+
+                        <div class="project-card p-6 bg-[#071224] rounded-2xl shadow-lg" role="article" aria-labelledby="sunclan-title">
+                        <div class="flex items-start">
+                            <div class="text-3xl mr-4" aria-hidden="true">☀️</div>
+
+                            <div class="flex-1">
+                            <h3 id="sunclan-title" class="text-xl font-bold text-white mb-1">
+                                Sunclan Energies: Solar Company Website
+                            </h3>
+
+                            <p class="text-white/80 mb-4">
+                                A clean and professional website built for a solar energy brand, showcasing services and solutions with an emphasis on sustainability. Includes an integrated contact form for seamless customer inquiries and lead generation.
+                            </p>
+
+                            <!-- Technologies -->
+                            <div class="flex flex-wrap gap-2 mb-4" aria-label="Technologies used">
+                                <!-- HTML5 -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                    <path d="M8.5 8h7l-.6 6L12 16l-3.9-2" />
+                                </svg>
+                                <span>HTML5</span>
+                                </span>
+
+                                <!-- CSS3 -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                    <path d="M8 8h8l-.6 6L12 15l-2.8-1" />
+                                </svg>
+                                <span>CSS3</span>
+                                </span>
+
+                                <!-- JavaScript -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                    <rect x="2" y="3" width="20" height="18" rx="2" />
+                                    <text x="12" y="16" text-anchor="middle" font-size="9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto" fill="currentColor">JS</text>
+                                </svg>
+                                <span>JavaScript</span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <a href="https://sunclanenergies.surge.sh" class="btn-primary text-sm">View Project</a>
+                                <span class="glass px-2 py-1 text-xs text-cyan-300">Form Integration</span>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+
+
+                        <div class="project-card p-6 bg-[#071224] rounded-2xl shadow-lg" role="article" aria-labelledby="sunclan-title">
+                        <div class="flex items-start">
+                            <div class="text-3xl mr-4" aria-hidden="true">🏗️</div>
+
+                            <div class="flex-1">
+                            <h3 id="sunclan-title" class="text-xl font-bold text-white mb-1">
+                                Apex Constructions: Landing Page Website
+                            </h3>
+
+                            <p class="text-white/80 mb-4">
+                                A modern landing page for a construction company, designed to establish trust and professionalism. Features an AI-powered chatbot for quick client support, an integrated map for easy location access, and a contact form with API integration for seamless communication.
+                            </p>
+
+                            <!-- Technologies -->
+                            <div class="flex flex-wrap gap-2 mb-4" aria-label="Technologies used">
+                                <!-- HTML5 -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                    <path d="M8.5 8h7l-.6 6L12 16l-3.9-2" />
+                                </svg>
+                                <span>HTML5</span>
+                                </span>
+
+                                <!-- CSS3 -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 3h18l-1.5 15L12 21l-7.5-3L3 3z" />
+                                    <path d="M8 8h8l-.6 6L12 15l-2.8-1" />
+                                </svg>
+                                <span>CSS3</span>
+                                </span>
+
+                                <!-- Tailwind CSS -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 12c2-6 16-6 18 0-2 6-16 6-18 0z" />
+                                </svg>
+                                <span>Tailwind CSS</span>
+                                </span>
+
+                                <!-- JavaScript -->
+                                <span class="glass flex items-center gap-2 px-2 py-1 text-xs text-cyan-300">
+                                <svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                    <rect x="2" y="3" width="20" height="18" rx="2" />
+                                    <text x="12" y="16" text-anchor="middle" font-size="9" font-family="system-ui, -apple-system, 'Segoe UI', Roboto" fill="currentColor">JS</text>
+                                </svg>
+                                <span>JavaScript</span>
+                                </span>
+                            </div>
+
+                            <div class="flex items-center gap-3">
+                                <a href="https://apexconstructions.surge.sh" class="btn-primary text-sm">View Project</a>
+                                <span class="glass px-2 py-1 text-xs text-cyan-300">AI Chatbot</span>
+                                <span class="glass px-2 py-1 text-xs text-cyan-300">Map Integration</span>
+                            </div>
+                            </div>
+                        </div>
+                        </div>
+
+
+
+
+            </div>
+
+    </section>
+
+                        <!-- Contact Section -->
+                        <section id="contact" class="relative">
+                            <div class="max-w-4xl mx-auto px-6">
+                                <h2 class="section-title">Let's Work Together</h2>
+                                
+                                <div class="grid lg:grid-cols-2 gap-12">
+                                    <div class="glass-strong p-8">
+                                        <h3 class="text-2xl font-bold text-white mb-6">Get In Touch</h3>
+                                        <p class="text-white/80 mb-8">
+                                            Ready to bring your vision to life? Let's discuss your project and create 
+                                            something extraordinary together.
+                                        </p>
+                                        
+                                        <div class="space-y-6">
+                    <!-- Email -->
+                    <a href="mailto:solomondigifyguru@gmail.com" target="_blank" rel="noopener noreferrer" 
+                        class="group flex items-center space-x-4 p-3 rounded-2xl bg-white/5 backdrop-blur-lg border border-white/20 shadow-lg transition hover:scale-105 hover:border-cyan-400 hover:shadow-cyan-500/30">
+                        
+                        <!-- Liquid Glass Icon -->
+                        <div class="p-3 rounded-full bg-gradient-to-br from-cyan-400/40 to-purple-500/30 shadow-inner group-hover:from-cyan-500/60 group-hover:to-purple-600/40 transition">
+                        <!-- Gmail SVG -->
+                        <svg class="w-6 h-6 text-cyan-300" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 13.065L2 6V18h20V6l-10 7.065zM12 10.935L22 4H2l10 6.935z"/>
+                        </svg>
+                        </div>
+
+                        <!-- Text -->
+                        <div>
+                        <div class="text-white font-semibold">Email</div>
+                        <div class="text-white/70">solomondigifyguru@gmail.com</div>
+                        </div>
+                    </a>
+
+                    <!-- Phone -->
+                    <a href="https://wa.me/+2349022380708" class="group flex items-center space-x-4 p-3 rounded-2xl bg-white/5 backdrop-blur-lg border border-white/20 shadow-lg transition hover:scale-105 hover:border-cyan-400 hover:shadow-cyan-500/30">
+                        <div class="p-3 rounded-full bg-gradient-to-br from-cyan-400/40 to-purple-500/30 shadow-inner group-hover:from-cyan-500/60 group-hover:to-purple-600/40 transition">
+                        <!-- Phone SVG -->
+                        <svg class="w-6 h-6 text-cyan-300" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2a1 1 0 011.11-.21c1.2.48 2.52.74 3.88.74a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.36.26 2.68.74 3.88a1 1 0 01-.21 1.11l-2.41 2.8z"/>
+                        </svg>
+                        </div>
+                        <div>
+                        <div class="text-white font-semibold">Phone</div>
+                        <div class="text-white/70">+234 9022380708</div>
+                        </div>
+                    </a>
+
+                    
+                    <div class="group flex items-center space-x-4 p-3 rounded-2xl bg-white/5 backdrop-blur-lg border border-white/20 shadow-lg">
+                        <div class="p-3 rounded-full bg-gradient-to-br from-cyan-400/40 to-purple-500/30 shadow-inner">
+                        
+                        <svg class="w-6 h-6 text-cyan-300" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM12 11.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/>
+                        </svg>
+                        </div>
+                        <div>
+                        <div class="text-white font-semibold">Location</div>
+                        <div class="text-white/70">Available Worldwide</div>
+                        </div>
+                    </div>
+
+                    
+                    <a href="https://www.upwork.com/freelancers/~01af0ab5450465a9b1?mp_source=share" target="_blank" rel="noopener noreferrer"
+                        class="group flex items-center space-x-4 p-3 rounded-2xl bg-white/5 backdrop-blur-lg border border-white/20 shadow-lg transition hover:scale-105 hover:border-cyan-400 hover:shadow-cyan-500/30">
+                        <div class="p-3 rounded-full bg-gradient-to-br from-cyan-400/40 to-purple-500/30 shadow-inner group-hover:from-cyan-500/60 group-hover:to-purple-600/40 transition">
+                    
+                        <svg class="w-6 h-6 text-cyan-300" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M10 2h4a2 2 0 012 2v2h4a2 2 0 012 2v3H2V8a2 2 0 012-2h4V4a2 2 0 012-2zm0 4V4h4v2h-4zm12 5v9a2 2 0 01-2 2H4a2 2 0 01-2-2v-9h20z"/>
+                        </svg>
+                        </div>
+                        <div>
+                        <div class="text-white font-semibold">Upwork</div>
+                        
+                        </div>
+                    </a>
+                    </div>
+
+                </div>
+                
+                <div class="liquid-glass p-8">
+                <form class="space-y-6" action="https://submit-form.com/kPeemBexO" method="POST">
+                    <div>
+                        <input type="text" name="name" placeholder="Your Name" class="form-input" required>
+                    </div>
+                    
+                    <div>
+                        <input type="email" name="email" placeholder="Your Email" class="form-input" required>
+                    </div>
+                    
+                    <div>
+                        <select name="project_type" class="form-input" required>
+                            <option value="">Select Project Type</option>
+                            <option value="3d-web">3D Web Development</option>
+                            <option value="ecommerce">E-Commerce Platform</option>
+                            <option value="web-app">Web Application</option>
+                            <option value="consultation">Consultation</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <textarea name="message" placeholder="Tell me about your project..." rows="5" class="form-input" required></textarea>
+                    </div>
+                    
+                    <div>
+                        <!-- Using input submit like your working example -->
+                        <input type="submit" class="btn-primary w-full cursor-pointer" value="Send Message" />
+                    </div>
+                </form>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Testimonials Marquee -->
+    <div class="glass py-6 mx-6 rounded-3xl my-12">
+        <div class="marquee">
+            <div class="marquee-content">
+                <span class="mx-12 text-white">⭐⭐⭐⭐⭐ "Absolutely stunning work!" - Esther Samuel</span>
+                <span class="mx-12 text-cyan-300">⭐⭐⭐⭐⭐ "Revolutionary design approach" - Colina</span>
+                <span class="mx-12 text-white">⭐⭐⭐⭐⭐ "Exceeded all expectations" - Lisa Rodriguez</span>
+                <span class="mx-12 text-cyan-300">⭐⭐⭐⭐⭐ "Professional and innovative" - Adebukola</span>
+                <span class="mx-12 text-white">⭐⭐⭐⭐⭐ "Best investment we made" - Sunclan Energies</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="glass-strong mx-6 rounded-t-3xl mt-16">
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+            <h3 class="text-2xl font-bold text-white mb-4">Digify Guru</h3>
+            <p class="text-white/80 mb-6">
+                Creating the future of web experiences through innovative 3D technologies 
+                and cutting-edge design principles.
+                </p>
+                <div class="flex space-x-4">
+                
+                <a href="mailto:solomondigifyguru@gmail.com" target="_blank" class="glass p-3 rounded-full hover:bg-cyan-400/20 transition-colors">
+                <i class="fas fa-envelope text-cyan-300"></i>
+                </a>
+                
+                <a href="https://www.facebook.com/share/1B87jTUJ6H/" target="_blank" class="glass p-3 rounded-full hover:bg-cyan-400/20 transition-colors">
+                <i class="fab fa-facebook-f text-cyan-300"></i>
+                </a>
+                
+                <a href="https://x.com/solodigifyguru?t=Y7QpA79g6Kl733GIrEoCKg&s=09" target="_blank" class="glass p-3 rounded-full hover:bg-cyan-400/20 transition-colors">
+                <i class="fab fa-x-twitter text-cyan-300"></i>
+                </a>
+                
+                <a href="https://www.instagram.com/solomondigifyguru?igsh=MWRyMW03dGVmNHp4bA==" target="_blank" class="glass p-3 rounded-full hover:bg-cyan-400/20 transition-colors">
+                <i class="fab fa-instagram text-cyan-300"></i>
+                </a>
+                
+                <a href="https://wa.me/+2349022380708" target="_blank" class="glass p-3 rounded-full hover:bg-cyan-400/20 transition-colors">
+                <i class="fab fa-whatsapp text-cyan-300"></i>
+                </a>
+            </div>
+            </div>
+
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Services</h4>
+                    <ul class="space-y-2 text-white/70">
+                        <li><a href="#about" class="hover:text-cyan-300 transition-colors">3D Web Development</a></li>
+                        <li><a href="#about" class="hover:text-cyan-300 transition-colors">E-Commerce Solutions</a></li>
+                        <li><a href="#about" class="hover:text-cyan-300 transition-colors">Web Applications</a></li>
+                        <li><a href="#about" class="hover:text-cyan-300 transition-colors">UI/UX Design</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-white/70">
+                        <li><a href="#home" class="hover:text-cyan-300 transition-colors">Home</a></li>
+                        <li><a href="#about" class="hover:text-cyan-300 transition-colors">About</a></li>
+                        <li><a href="#projects" class="hover:text-cyan-300 transition-colors">Projects</a></li>
+                        <li><a href="#contact" class="hover:text-cyan-300 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/20 mt-8 pt-8 text-center">
+                <p class="text-white/60">
+                    © 2025 Digify Guru All rights reserved. | Crafted with passion and innovation.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Loading Screen
+                window.addEventListener('load', () => {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            const loadingBar = document.getElementById('loadingBar');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 20 + 10;
+                if (progress > 100) progress = 100;
+                loadingBar.style.width = progress + '%';
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loadingOverlay.classList.add('hidden');
+                    }, 400);
+                }
+            }, 300);
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile Menu Functionality
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const mobileMenuClose = document.getElementById('mobileMenuClose');
+        const hamburger = document.getElementById('hamburger');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.add('open');
+            mobileMenuOverlay.classList.add('active');
+            hamburger.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('open');
+            mobileMenuOverlay.classList.remove('active');
+            hamburger.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('open')) {
+                closeMobileMenu();
+            } else {
+                openMobileMenu();
+            }
+        });
+
+        mobileMenuClose.addEventListener('click', closeMobileMenu);
+        mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+
+        // Close mobile menu when clicking on a navigation link
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                closeMobileMenu();
+                // Smooth scroll to section
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    setTimeout(() => {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }, 300);
+                }
+            });
+        });
+
+        // Close mobile menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+                closeMobileMenu();
+            }
+        });
+
+        // Close mobile menu on window resize if it's open
+        window.addEventListener('resize', () => {
+            if (window.innerWidth >= 768 && mobileMenu.classList.contains('open')) {
+                closeMobileMenu();
+            }
+        });
+
+        // Form Submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(contactForm);
+            
+            // Show success message
+            alert('Thank you for your message! I\'ll get back to you within 24 hours.');
+            
+            // Reset form
+            contactForm.reset();
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections for scroll animations
+        document.querySelectorAll('section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+
+        // Parallax Effect for Floating Elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.floating');
+            
+            parallaxElements.forEach((element, index) => {
+                const speed = 0.5 + (index * 0.1);
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        // Magnetic Effect for Project Cards
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const deltaX = (x - centerX) / centerX;
+                const deltaY = (y - centerY) / centerY;
+                
+                card.style.transform = `
+                    perspective(1000px) 
+                    rotateX(${deltaY * 5}deg) 
+                    rotateY(${deltaX * 5}deg) 
+                    translateY(-10px)
+                `;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        // Dynamic Background Particles
+        function createBackgroundParticle() {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = Math.random() * 4 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.background = 'rgba(6, 214, 160, 0.3)';
+            particle.style.borderRadius = '50%';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = window.innerHeight + 10 + 'px';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1';
+            
+            document.body.appendChild(particle);
+            
+            const animationDuration = Math.random() * 3000 + 2000;
+            const drift = (Math.random() - 0.5) * 100;
+            
+            particle.animate([
+                {
+                    transform: 'translateY(0px) translateX(0px)',
+                    opacity: 0
+                },
+                {
+                    transform: `translateY(-${window.innerHeight + 100}px) translateX(${drift}px)`,
+                    opacity: 0.6
+                },
+                {
+                    transform: `translateY(-${window.innerHeight + 200}px) translateX(${drift * 2}px)`,
+                    opacity: 0
+                }
+            ], {
+                duration: animationDuration,
+                easing: 'linear'
+            }).addEventListener('finish', () => {
+                particle.remove();
+            });
+        }
+
+        // Create particles periodically
+        setInterval(createBackgroundParticle, 3000);
+
+        // Enhanced scroll-based animations
+        window.addEventListener('scroll', () => {
+            const scrollPercent = window.scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+            
+            // Dynamic background color shift
+            document.body.style.background = `linear-gradient(135deg, 
+                rgb(15, 23, 42) 0%, 
+                rgb(30, 58, 138) ${50 + scrollPercent * 20}%, 
+                rgb(30, 64, 175) 100%)`;
+        });
+
+        // Add some initial particles
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => createBackgroundParticle(), i * 1000);
+        }
+
+        // Performance optimization - pause animations when not visible
+        document.addEventListener('visibilitychange', () => {
+            const animations = document.getAnimations();
+            if (document.hidden) {
+                animations.forEach(animation => animation.pause());
+            } else {
+                animations.forEach(animation => animation.play());
+            }
+        });
+    </script>
+</body>
+</html>
